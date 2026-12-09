@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marca · Maré</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: 'Atkinson Hyperlegible', sans-serif; color: #1B2E44; background: #EEF6FD; }
+    main { max-width: 980px; margin: 0 auto; padding: 40px 20px 80px; }
+    h1, h2 { font-family: 'Bricolage Grotesque', sans-serif; margin: 0; }
+    h1 { font-size: 2.4rem; letter-spacing: -.02em; }
+    h2 { font-size: 1.4rem; margin: 48px 0 6px; }
+    p.lead { color: #4F6378; max-width: 60ch; margin: 8px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 18px; }
+    .opt { background: #fff; border: 1px solid #D4E3F1; border-radius: 24px; padding: 22px; display: grid; gap: 12px; justify-items: start; position: relative; }
+    .opt b { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.15rem; }
+    .opt p { margin: 0; color: #4F6378; font-size: .95rem; }
+    .opt .num { position: absolute; top: 16px; right: 18px; font-weight: 700; color: #A3B8CC; }
+    .rec { outline: 3px solid #F6B73C; }
+    .rec::after { content: "recomendado"; position: absolute; top: -12px; left: 18px; background: #F6B73C; color: #1B2E44; font-weight: 700; font-size: .78rem; padding: 3px 10px; border-radius: 99px; }
+    .row { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-top: 18px; }
+    .panel { border-radius: 24px; padding: 28px; display: flex; align-items: center; justify-content: center; min-height: 130px; flex: 1 1 280px; }
+    .lockup { display: inline-flex; align-items: center; gap: 14px; }
+    .phone { width: 220px; height: 150px; border-radius: 28px; background: linear-gradient(180deg, #A6D4F7, #DCEFFD); display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 20px; align-content: start; }
+    .phone .ico { display: grid; justify-items: center; gap: 4px; font-size: .62rem; font-weight: 700; color: #1C3A5E; }
+    .phone .ico .ph { width: 40px; height: 40px; border-radius: 11px; background: #ffffff99; }
+    .palette { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .sw { width: 112px; border-radius: 16px; overflow: hidden; border: 1px solid #D4E3F1; background: #fff; font-size: .82rem; }
+    .sw i { display: block; height: 56px; }
+    .sw span { display: block; padding: 6px 10px; }
+    .mk-onda.draw .mk-m { stroke-dasharray: 160; stroke-dashoffset: 160; animation: drawM 1.6s .3s cubic-bezier(.6,0,.3,1) forwards; }
+    .mk-onda.draw .mk-lua { animation: lua 1s 1.6s cubic-bezier(.3,1.6,.5,1) both; transform-origin: 50px 24px; }
+    .mk-onda.draw .mk-w { animation: wv 2.4s linear infinite; }
+    @keyframes drawM { to { stroke-dashoffset: 0; } }
+    @keyframes lua { from { transform: translateY(16px) scale(0); } }
+    @keyframes wv { 50% { transform: translateX(-3px); } }
+    .wm-acento { animation: acento 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes acento { 50% { transform: translateY(-3px) rotate(-6deg); } }
+  </style>
+</head>
+<body>
+  <main id="m"></main>
+  <script type="module">
+    import { markOnda, markLua, markGota, markOto, wordmark, lockup } from './js/logo.js';
+    const opts = [
+      [markOnda({ size: 110, draw: true }), 'M de onda', 'O M do nome desenhado como uma onda, com a lua em cima. A lua é que puxa a maré: dia pesado sobe, e sempre desce.', true],
+      [markLua({ size: 110 }), 'Lua e maré', 'A lua nascendo atrás das ondas. Mais noturno e calmo, bom para quem abre o app de madrugada.'],
+      [markGota({ size: 110 }), 'Gota', 'Uma gota com a maré dentro. Simples, suave, lembra cuidado e água.'],
+      [markOto({ size: 110 }), 'Oto espiando', 'O mascote como símbolo. O mais simpático e reconhecível, menos sério.'],
+    ];
+    document.getElementById('m').innerHTML = `
+      <h1>Marca do Maré</h1>
+      <p class="lead">Quatro caminhos para o símbolo. Todos em azul bebê, com o dourado da lua como único destaque. Sem vermelho, sem nada que pareça alerta.</p>
+      <div class="grid">${opts.map(([svg, t, d, rec], i) => `<div class="opt${rec ? ' rec' : ''}"><span class="num">${i + 1}</span>${svg}<b>${t}</b><p>${d}</p></div>`).join('')}</div>
+
+      <h2>Nome escrito</h2>
+      <p class="lead">"maré" em minúsculas, com o acento virando uma ondinha dourada. Minúsculas deixam o nome mais próximo e menos institucional.</p>
+      <div class="row">
+        <div class="panel" style="background:#fff">${lockup({ size: 72 })}</div>
+        <div class="panel" style="background:linear-gradient(180deg,#1A3A63,#2F6FAE)">${lockup({ size: 72, dark: true })}</div>
+      </div>
+
+      <h2>Ícone no celular</h2>
+      <div class="row">
+        <div class="phone">
+          <div class="ico">${markOnda({ size: 40 })}Maré</div>
+          ${'<div class="ico"><span class="ph"></span>&nbsp;</div>'.repeat(7)}
+        </div>
+        <div class="row" style="margin:0">${[96, 64, 40, 24].map((s) => markOnda({ size: s })).join('')}</div>
+      </div>
+
+      <h2>Cores</h2>
+      <div class="palette">${[['#DCEFFD', 'Céu'], ['#7FBDEB', 'Água'], ['#2F78BD', 'Maré'], ['#1C3A5E', 'Fundo do mar'], ['#F6B73C', 'Lua']].map(([c, n]) => `<div class="sw"><i style="background:${c}"></i><span><b>${n}</b><br>${c}</span></div>`).join('')}</div>`;
+  </script>
+</body>
+</html>

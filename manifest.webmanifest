@@ -1,0 +1,12 @@
+{
+  "name": "Maré",
+  "short_name": "Maré",
+  "description": "Apoio para quem vive com ansiedade, depressão ou vícios.",
+  "lang": "pt-BR",
+  "start_url": "./#inicio",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#DCEFFD",
+  "theme_color": "#DCEFFD",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
