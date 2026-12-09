@@ -1,6 +1,6 @@
 // Service worker do Maré: funciona sem internet depois da primeira visita.
-const CACHE = 'mare-v3';
-const CORE = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/ui.js', 'js/calc.js', 'js/farol.js', 'js/oto.js', 'js/store.js', 'js/vault.js', 'manifest.webmanifest', 'icons/icon.svg'];
+const CACHE = 'mare-v4';
+const CORE = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/ui.js', 'js/calc.js', 'js/farol.js', 'js/oto.js', 'js/logo.js', 'js/store.js', 'js/vault.js', 'manifest.webmanifest', 'icons/icon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
